@@ -1,0 +1,101 @@
+persona_id,age,gender,region,area,income,household
+P01,81,man,South,suburban,"under $50,000","lives with a spouse or partner, no children at home"
+P02,24,woman,South,suburban,"under $50,000","lives with a spouse or partner, no children at home"
+P03,81,man,Midwest,urban,"$150,000 or more",lives with roommates or adult family members
+P04,58,woman,West,suburban,"$50,000 to $99,999",lives with roommates or adult family members
+P05,84,man,South,urban,"$100,000 to $149,999","lives with a spouse or partner, no children at home"
+P06,22,woman,West,urban,"$50,000 to $99,999",lives alone
+P07,39,woman,South,suburban,"under $50,000","lives with a spouse or partner, no children at home"
+P08,64,woman,Midwest,suburban,"$50,000 to $99,999",lives with roommates or adult family members
+P09,36,woman,Northeast,suburban,"under $50,000",lives with a spouse or partner and children under 18
+P10,37,woman,Midwest,rural,"$100,000 to $149,999",lives with roommates or adult family members
+P11,49,man,Northeast,suburban,"$100,000 to $149,999",lives alone
+P12,58,woman,Northeast,urban,"under $50,000",lives alone
+P13,59,man,South,suburban,"$50,000 to $99,999",lives with a spouse or partner and children under 18
+P14,58,woman,South,urban,"$150,000 or more",lives with roommates or adult family members
+P15,64,man,South,urban,"$50,000 to $99,999","lives with a spouse or partner, no children at home"
+P16,30,man,South,urban,"$150,000 or more",lives with roommates or adult family members
+P17,46,man,South,urban,"$50,000 to $99,999",lives with roommates or adult family members
+P18,29,man,West,urban,"$50,000 to $99,999",lives alone
+P19,54,man,West,suburban,"$150,000 or more",lives alone
+P20,81,man,Midwest,suburban,"$100,000 to $149,999","lives with a spouse or partner, no children at home"
+P21,56,woman,Midwest,rural,"$50,000 to $99,999",lives alone
+P22,52,man,South,suburban,"under $50,000",lives with roommates or adult family members
+P23,84,man,South,rural,"under $50,000",lives alone
+P24,55,woman,Midwest,rural,"under $50,000",lives with a spouse or partner and children under 18
+P25,36,man,South,suburban,"under $50,000",lives alone
+P26,41,man,Midwest,suburban,"$50,000 to $99,999",lives alone
+P27,24,woman,South,urban,"$100,000 to $149,999","lives with a spouse or partner, no children at home"
+P28,40,woman,West,suburban,"under $50,000",lives with roommates or adult family members
+P29,68,man,Midwest,urban,"under $50,000",lives with roommates or adult family members
+P30,59,woman,Northeast,urban,"$100,000 to $149,999",lives alone
+P31,47,woman,West,suburban,"under $50,000",lives with roommates or adult family members
+P32,45,man,Northeast,suburban,"$100,000 to $149,999","lives with a spouse or partner, no children at home"
+P33,57,woman,West,suburban,"$50,000 to $99,999",lives with a spouse or partner and children under 18
+P34,25,man,Midwest,suburban,"$50,000 to $99,999",lives with roommates or adult family members
+P35,32,woman,South,suburban,"under $50,000","lives with a spouse or partner, no children at home"
+P36,38,man,Northeast,rural,"under $50,000",lives alone
+P37,78,man,West,suburban,"$50,000 to $99,999","lives with a spouse or partner, no children at home"
+P38,33,woman,Midwest,suburban,"$150,000 or more",lives alone
+P39,73,woman,West,suburban,"$50,000 to $99,999","lives with a spouse or partner, no children at home"
+P40,82,woman,South,rural,"$100,000 to $149,999",lives alone
+P41,79,woman,South,suburban,"$50,000 to $99,999",lives alone
+P42,23,man,Midwest,rural,"$50,000 to $99,999",lives with roommates or adult family members
+P43,36,man,West,suburban,"under $50,000",lives with a spouse or partner and children under 18
+P44,48,woman,Northeast,urban,"$50,000 to $99,999",lives alone
+P45,23,woman,South,urban,"$50,000 to $99,999",lives with roommates or adult family members
+P46,61,man,South,urban,"$150,000 or more",lives with a spouse or partner and children under 18
+P47,59,woman,Northeast,suburban,"under $50,000",lives with roommates or adult family members
+P48,57,woman,South,urban,"under $50,000",lives with roommates or adult family members
+P49,33,woman,South,suburban,"$150,000 or more",lives alone
+P50,19,man,Northeast,suburban,"$50,000 to $99,999",lives alone
+P51,81,woman,West,urban,"$150,000 or more",lives alone
+P52,19,man,Northeast,suburban,"$150,000 or more",lives alone
+P53,66,woman,South,suburban,"$150,000 or more",lives alone
+P54,23,woman,Midwest,rural,"under $50,000","lives with a spouse or partner, no children at home"
+P55,73,man,South,suburban,"$50,000 to $99,999",lives alone
+P56,22,woman,South,rural,"$50,000 to $99,999",lives alone
+P57,18,woman,Midwest,suburban,"$150,000 or more","lives with a spouse or partner, no children at home"
+P58,42,woman,South,suburban,"under $50,000",lives with roommates or adult family members
+P59,28,woman,Midwest,suburban,"$50,000 to $99,999",lives with a spouse or partner and children under 18
+P60,34,woman,South,urban,"$100,000 to $149,999",lives with a spouse or partner and children under 18
+P61,48,woman,West,rural,"$100,000 to $149,999",lives with roommates or adult family members
+P62,43,man,Midwest,suburban,"$50,000 to $99,999",single parent living with children under 18
+P63,37,man,West,urban,"$50,000 to $99,999",lives with a spouse or partner and children under 18
+P64,22,woman,South,suburban,"under $50,000","lives with a spouse or partner, no children at home"
+P65,76,woman,Northeast,suburban,"under $50,000","lives with a spouse or partner, no children at home"
+P66,75,woman,Midwest,suburban,"$50,000 to $99,999","lives with a spouse or partner, no children at home"
+P67,53,man,Northeast,suburban,"under $50,000","lives with a spouse or partner, no children at home"
+P68,51,man,Northeast,urban,"$100,000 to $149,999",lives alone
+P69,47,man,West,urban,"$100,000 to $149,999",lives alone
+P70,67,woman,Northeast,suburban,"$150,000 or more",lives alone
+P71,35,man,South,rural,"under $50,000","lives with a spouse or partner, no children at home"
+P72,33,woman,Northeast,rural,"$150,000 or more",lives with a spouse or partner and children under 18
+P73,60,woman,Midwest,urban,"$100,000 to $149,999","lives with a spouse or partner, no children at home"
+P74,28,man,West,rural,"under $50,000",lives alone
+P75,38,man,South,suburban,"$100,000 to $149,999",single parent living with children under 18
+P76,68,woman,South,suburban,"$50,000 to $99,999","lives with a spouse or partner, no children at home"
+P77,44,man,South,urban,"$100,000 to $149,999",lives with roommates or adult family members
+P78,58,man,Northeast,suburban,"$100,000 to $149,999","lives with a spouse or partner, no children at home"
+P79,55,man,West,rural,"under $50,000","lives with a spouse or partner, no children at home"
+P80,80,man,West,urban,"$100,000 to $149,999","lives with a spouse or partner, no children at home"
+P81,70,man,West,urban,"$50,000 to $99,999","lives with a spouse or partner, no children at home"
+P82,62,woman,Midwest,urban,"$150,000 or more",lives with roommates or adult family members
+P83,40,woman,Midwest,suburban,"$100,000 to $149,999","lives with a spouse or partner, no children at home"
+P84,42,man,Northeast,urban,"$150,000 or more","lives with a spouse or partner, no children at home"
+P85,23,woman,Northeast,urban,"under $50,000",lives with roommates or adult family members
+P86,52,man,Midwest,suburban,"$50,000 to $99,999","lives with a spouse or partner, no children at home"
+P87,50,man,West,rural,"$150,000 or more","lives with a spouse or partner, no children at home"
+P88,29,woman,West,urban,"under $50,000","lives with a spouse or partner, no children at home"
+P89,67,woman,Midwest,urban,"$150,000 or more",lives with roommates or adult family members
+P90,28,man,Midwest,suburban,"$50,000 to $99,999",lives with a spouse or partner and children under 18
+P91,59,woman,West,urban,"$50,000 to $99,999",lives with roommates or adult family members
+P92,81,man,South,suburban,"$100,000 to $149,999","lives with a spouse or partner, no children at home"
+P93,71,woman,West,suburban,"$150,000 or more",lives with roommates or adult family members
+P94,25,woman,Northeast,suburban,"$50,000 to $99,999","lives with a spouse or partner, no children at home"
+P95,42,man,West,urban,"$150,000 or more",lives with a spouse or partner and children under 18
+P96,19,man,West,suburban,"under $50,000",lives alone
+P97,25,man,West,suburban,"under $50,000","lives with a spouse or partner, no children at home"
+P98,62,man,South,suburban,"$50,000 to $99,999",lives alone
+P99,77,woman,South,urban,"under $50,000","lives with a spouse or partner, no children at home"
+P100,51,woman,South,suburban,"$150,000 or more",single parent living with children under 18
