@@ -82,6 +82,10 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:600}
 table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.figs{transition:height .55s ease}
+@media(min-width:861px){.figs[data-n="1"]{height:clamp(240px,34svh,340px)}}
+@media(max-width:860px){.figs[data-n="3"]{height:clamp(230px,40svh,330px)}.stage:has(.figs[data-n="3"]) .hint{display:none}.figs[data-n="3"]{gap:4px}}
+.bins span{transition:color .3s}.bins span.on{color:var(--ink);font-weight:700}
 .impl li b{color:var(--mv-prod)}
 .impl li::marker{color:var(--mv-prod);font-weight:700}
 .data-note{margin-top:28px!important}
@@ -363,12 +367,13 @@ function drawBins(svg, W, H, pad, label){
       "stroke-width": on ? 2.2 : 1, stroke: on ? `color-mix(in srgb, ${col} 72%, transparent)` : "var(--rule)"}));
   }
   if(label){
-    const add = (x, anchor, text) => { const t = svgEl("text", {class:"bg", x, y:15, "text-anchor":anchor, fill:col, "font-size":12.5, "font-weight":600}); t.textContent = text; frag.appendChild(t); };
+    const add = (x, anchor, text) => { const t = svgEl("text", {class:"bg", x, y:15, "text-anchor":anchor, fill:col, "font-size":12.5, "font-weight":600, "paint-order":"stroke", stroke:"var(--bg)", "stroke-width":5, "stroke-linejoin":"round"}); t.textContent = text; frag.appendChild(t); };
     if(st.metric==="buy") add(pad+cw, "middle", "would buy");
     else if(st.metric==="defnot") add(W-pad-8, "end", "definitely not");
     else { add(pad+8, "start", "empty"); add(W-pad-8, "end", "empty"); }
   }
   svg.insertBefore(frag, svg.firstChild);
+  [...document.querySelectorAll(".bins span")].forEach((n,k)=>n.classList.toggle("on", hl.includes(k)));
 }
 // best grid for a pile of n dots in a bin of width cw and height h
 function grid(n, cw, h){
@@ -383,7 +388,7 @@ function ringFor(m){
 }
 let popKey = "";
 function layout(m, show, isTop){
-  const svg = m.svg, W = svg.clientWidth, H = svg.clientHeight, pad = 4, topPad = 20;
+  const svg = m.svg, W = svg.clientWidth, H = svg.clientHeight, pad = 4, topPad = isTop ? 20 : 6;
   if(W < 60 || H < 16){ if(!show) m.dots.forEach(c=>{ c.style.opacity = 0; }); return; }
   drawBins(svg, W, H, pad, show && isTop);
   const cw = (W-2*pad)/5, {d, per} = grid(PILE, cw, Math.max(10, H-topPad-6));
@@ -395,7 +400,7 @@ function layout(m, show, isTop){
     const x0 = pad+k*cw+(cw-per*d)/2+d/2;
     g.forEach((c,j)=>{
       const x = x0+(j%per)*d, y = H-4-d/2-Math.floor(j/per)*d;
-      c._x = x; c._y = y; c._r = Math.max(1.6, d/2-0.8); c._k = k;
+      c._x = x; c._y = y; c._r = Math.max(1.6, d/2-Math.min(0.8, d*0.08)); c._k = k;
       c.setAttribute("r", c._r);
       c.style.strokeWidth = ring.includes(c._p.id) && show ? Math.max(1.2, c._r*0.45) : Math.min(1.2, c._r*0.3); // outlines scale with dot size
       c.style.fill = m.col;
@@ -416,7 +421,7 @@ function drawPops(m, groups, show, pops, cw, pad){
   Object.entries(pops).forEach(([id, text])=>{
     const c = m.dots.find(x=>x._p.id===id); if(!c || !c._p.a[st.set]) return;
     const top = Math.min(...groups[c._k].map(x=>x._y)) - c._r;
-    const lx = pad + c._k*cw + cw/2, ly = Math.max(30, top - 16);
+    const lx = pad + c._k*cw + cw/2, ly = Math.max(13, top - 14); // multi-panel views draw no in-chart label, so pops can use the top of the bin
     const g = svgEl("g", {class:"pop"});
     g.appendChild(svgEl("line", {x1:lx, y1:ly+4, x2:c._x, y2:c._y-c._r-1}));
     const t = svgEl("text", {x:lx, y:ly, "text-anchor":"middle"}); t.textContent = cw < 100 ? text[1] : text[0]; // short labels on narrow screens
@@ -440,15 +445,15 @@ function countTo(m, target){
 const METRIC_LAB = {buy:"would buy", defnot:"definitely not", ends:"said “definitely”"};
 function render(){
   const shown = MODELS.filter(m=>st.show.includes(m.id));
+  figs.dataset.n = shown.length;
   MODELS.forEach(m=>{
     const on = st.show.includes(m.id);
     m.panel.classList.toggle("off", !on);
     m.nb.classList.toggle("off", !on);
-    layout(m, on, on && m===shown[0]);
+    layout(m, on, on && shown.length===1);
     m.nb.querySelector(".ml").textContent = METRIC_LAB[st.metric];
     countTo(m, on ? share(D[m.id], st.set, st.metric) : 0);
   });
-  figs.dataset.n = shown.length;
   const s = SETS[st.set];
   $("state").innerHTML = shown.length ? `<b>${conceptName(s)}</b> at <b>${s.p}</b> · ${s.pr}` : "&nbsp;";
   const pi = PRICE_KEYS.indexOf(st.set);
