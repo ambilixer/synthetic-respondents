@@ -59,3 +59,10 @@ The scripts expect the prompt files in the folder they're run from; run them fro
 ## Limits
 
 These results describe the method, not any vendor's product, and there is no human benchmark: they show how much synthetic answers move with the setup, not which answers are right.
+
+## License
+
+- **Code** (`code/` and the scripts in `index.html`): [MIT](LICENSE).
+- **Content and data** (the page's text, charts and images, and everything in `data/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reuse is fine with credit and a link back to this repository.
+
+See `LICENSE` for details.

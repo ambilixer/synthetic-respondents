@@ -21,7 +21,7 @@
    PICTURE five answer bins, one dot per synthetic respondent, dots fall in and later migrate
    COLOUR white ground, ink, qwen blue, Sonnet orange, golden chip-bag yellow for the concept only
    TYPE display and text faces set in --f-display / --f-text; Inter for labels
-   LAYOUT laptop: steps left, sticky readout right; phone: sticky readout on top, step cards scroll over */
+   LAYOUT laptop: steps left, sticky readout right; phone: step cards scroll at top, readout pinned at the bottom */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#10151b);--ink:light-dark(#121a22,#eef1f4);--mute:light-dark(#56606b,#a9b3bd);--rule:light-dark(#e3e7eb,#26313b);--bin:light-dark(#f3f5f7,#18212a);--bin2:light-dark(#eaf2fc,#16263a);--qwen:light-dark(#2a78d6,#3987e5);--son:light-dark(#eb6834,#d95926);--gold:#f2b51d;--card:light-dark(#ffffffee,#10151bee);--s0:light-dark(#a9cbf2,#3b5f8a);--s1:light-dark(#6aa5ea,#4f86c9);--s2:light-dark(#2a78d6,#7eb0ec);--s3:light-dark(#163f73,#cfe2f8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -152,6 +152,16 @@ svg .pop line{stroke:var(--ink);stroke-width:1}
 @media(max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}.scrolly{grid-template-columns:minmax(0,1fr)}.stage{grid-row:1;height:auto;top:0;z-index:2;background:var(--bg);padding:8px 0 6px;gap:4px;border-bottom:1px solid var(--rule)}.fig{height:clamp(150px,22svh,220px)}.fig.s{height:44px}.steps{grid-row:2}.step{min-height:62vh}.num{font-size:28px}.lab br{display:none}.lab{font-size:12px}.fig-n{gap:18px}.readout{gap:4px 16px}.seg button{min-height:34px;padding:0 10px}.legend{font-size:12px;min-height:16px}.panel-lab{font-size:12px}.panel-lab .hide-s{display:none}.bins span{padding-top:3px}#spanel.off{display:none}}
 @media(max-width:520px){.board{grid-template-columns:72px minmax(0,1fr);padding:16px}.bins{font-size:11px}}
 @media(prefers-reduced-motion:reduce){circle.dot{transition:none}}
+/* first step: centre its card on the pinned chart (the chart is not pinned yet while step 1 is read) */
+@media(min-width:861px){.step:first-child{min-height:100vh}}
+.sources{margin-top:22px}.src-list{margin:6px 0 0;padding-left:1.3em;max-width:46em;font-size:15px;color:var(--mute)}.src-list li{margin:0 0 6px}
+@media(max-width:860px){
+  /* phone: story cards scroll in the top part of the screen, chart pinned at the bottom */
+  .stage{grid-row:2;top:auto;bottom:0;border-bottom:0;border-top:1px solid var(--rule);padding:6px 0 8px}
+  .steps{grid-row:1;padding-bottom:12vh}
+  .step{padding-block:16px}
+}
+
 </style>
 </head>
 <body>
@@ -186,12 +196,12 @@ svg .pop line{stroke:var(--ink);stroke-width:1}
     <section class="step" data-step="1"><div>
       <p class="kick">Part 1: It looks like a careful survey</p>
       <h2>100 respondents' concept reactions</h2>
-      <p>Each dot is one synthetic respondent: a persona with an age, gender, region, area, household income and household type, answered by Claude Sonnet, the kind of large commercial model research tools are built on. Each one picked an answer and gave a one-sentence reason.</p>
+      <p>Each dot is one synthetic respondent: a persona with an age, gender, region, area, household income and household type, answered by Claude Sonnet, a large commercial model like those that AI research tools can be built on. Each one picked an answer and gave a one-sentence reason.</p>
       <p>At $2.49 a bag, <b class="c-son" id="t-s0">28%</b> would buy, and <b class="c-son" id="t-s0mid">63</b> of 100 said "might or might not."</p>
     </div></section>
     <section class="step" data-step="2"><div>
       <h2>Respondents appear realistically price sensitive</h2>
-      <p>Change only the price. At $0.99 a bag, "would buy" jumps to <b class="c-son" id="t-s1">83%</b>.</p>
+      <p>Change only the price. At $0.99 a bag, "would buy" lands high at <b class="c-son" id="t-s1">83%</b>.</p>
       <p class="lab">Drag the price slider above the chart to try other prices.</p>
     </div></section>
     <section class="step" data-step="3"><div>
@@ -202,7 +212,7 @@ svg .pop line{stroke:var(--ink);stroke-width:1}
     <section class="step" data-step="4"><div>
       <h2>But respondents have a neutral-skewing response bias</h2>
       <p>Back at $2.49. Look at the two ends of the scale: they're empty. Across <b class="c-son">400</b> answers about the regular chips at four prices, not one respondent said "definitely would buy" or "definitely would not."</p>
-      <p>Human respondents spread their answers across a scale more than AI respondents do, based on two recent studies, one from the Nuremberg Institute for Market Decisions (NIM). In one, 27% of human answers sat at a scale's endpoints, against about 2% for an AI model; in NIM's, synthetic brand ratings were significantly less varied than real ones. These synthetic respondents live in the middle.</p>
+      <p>Human respondents spread their answers across a scale more than AI respondents do, based on two recent studies, one from the <a href="https://www.nim.org/en/publications/detail/leaving-insight-to-digital-twins" target="_blank" rel="noopener">Nuremberg Institute for Market Decisions (NIM)</a>. In one, 27% of human answers sat at a scale's endpoints, against about 2% for an AI model; in NIM's, synthetic brand ratings were significantly less varied than real ones. These synthetic respondents live in the middle.</p>
     </div></section>
     <section class="step" data-step="5"><div>
       <h2>And they keep giving the same reason</h2>
@@ -290,8 +300,14 @@ svg .pop line{stroke:var(--ink);stroke-width:1}
 <section class="band outro"><div class="wrap">
   <h2>Methodology</h2>
   <p class="dek" style="font-size:16px">Each respondent got only its persona, the concept and the question, as a separate request with no memory of the others. Claude Sonnet (claude-sonnet-5-5): run through Claude Code's non-interactive mode with its built-in instructions replaced by one neutral line and all tools off; no seed or temperature control. Gemma 4 E4B and qwen3.5:9b: run locally via Ollama, temperature 1.0, fixed seeds. 100 personas per model, drawn to roughly match US adult proportions; the same personas for all three. No human panel was used to build "twin" personas or to validate the results. Prices tested: $0.99, $1.49, $2.49 and $4.99 for the regular chips. Prompt variants add one or three sentences to the same prompt (all three models). These results describe the method, not any vendor's product. Built with AI assistance (Claude, made by Anthropic), which is also one of the models tested.</p>
-  <p class="dek sources" style="font-size:15px">Sources for the scale-use comparison in Part 1: Carolin Kaiser, Jakob Kaiser, Vladimir Manewitsch, René Schallner and Lea Rau, "<a href="https://www.nim.org/en/publications/detail/leaving-insight-to-digital-twins">Leaving Insight to Digital Twins? Promise, Progress and Limits of Synthetic Respondents</a>," <i>NIM Marketing Intelligence Review</i> 18(1), 2026. Mantas Lukauskas and Viktorija Šarkauskaitė, "<a href="https://arxiv.org/abs/2610.14912">Probable but Not Valid: A Psychometric Audit of Decision Models as Synthetic Survey Respondents</a>," arXiv preprint, 2026 (not peer reviewed; human sample of 263 employees on workplace attitude scales).</p>
-  <p class="dek data-note" style="font-size:16px"><i>The data (every persona, prompt, answer and reason) and the code are open, published with this page in its <a href="https://github.com/ambilixer/synthetic-respondents">GitHub repository</a>.</i></p>
+  <div class="sources">
+  <p class="dek" style="font-size:15px">Sources for the scale-use comparison in Part 1:</p>
+  <ul class="src-list">
+    <li>Carolin Kaiser, Jakob Kaiser, Vladimir Manewitsch, René Schallner and Lea Rau, "<a href="https://www.nim.org/en/publications/detail/leaving-insight-to-digital-twins">Leaving Insight to Digital Twins? Promise, Progress and Limits of Synthetic Respondents</a>," <i>NIM Marketing Intelligence Review</i> 18(1), 2026.</li>
+    <li>Mantas Lukauskas and Viktorija Šarkauskaitė, "<a href="https://arxiv.org/abs/2610.14912">Probable but Not Valid: A Psychometric Audit of Decision Models as Synthetic Survey Respondents</a>," arXiv preprint, 2026 (not peer reviewed; human sample of 263 employees on workplace attitude scales).</li>
+  </ul>
+  </div>
+  <p class="dek data-note" style="font-size:16px"><i>The data (every persona, prompt, answer and reason) and the code are open, published with this page in its <a href="https://github.com/ambilixer/synthetic-respondents">GitHub repository</a>. Code is MIT-licensed; text, charts and data are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</i></p>
 </div></section>
 <script>
 {
@@ -473,7 +489,7 @@ const STEPS = {
   2:{...BASE, set:"A099", price:true},
   3:{...BASE, set:"A2X", price:true},
   4:{...BASE, metric:"ends"},
-  5:{...BASE, ring:{son:["P13","P39","P58"]}, tip:{m:"son", id:"P13"}},
+  5:{...BASE, ring:{son:["P13","P39","P58"]}},
   6:{...BASE, show:ALL},
   7:{...BASE, show:ALL, set:"A2X", price:true, ring:"rise"},
   8:{...BASE, show:ALL, set:"A_V1", from:"A"},
@@ -494,11 +510,11 @@ function goStep(n){
   if(S.tip) pending = setTimeout(()=>{ if(st.step===n){ const m = MODELS.find(x=>x.id===S.tip.m); const c = m.dots.find(x=>x._p.id===S.tip.id); if(c) showTip(c); } }, reduce ? 50 : 1500);
 }
 function pickStep(){
-  // reading line = middle of the area where step text is visible (below the pinned chart on narrow screens)
+  // reading line = middle of the area where step text is visible (above the pinned chart on narrow screens)
   const sr = stage.getBoundingClientRect();
-  const stacked = getComputedStyle(stage).gridRow === "1";
-  const top = stacked ? Math.max(0, sr.bottom) : 0;
-  const line = top + (innerHeight - top) * 0.5;
+  const stacked = matchMedia("(max-width:860px)").matches; // phone: chart pinned at the bottom, text visible above it
+  const bottom = stacked ? Math.min(innerHeight, Math.max(0, sr.top)) : innerHeight;
+  const line = bottom * 0.5;
   let n = 0;
   stepEls.forEach(el=>{ const r = el.firstElementChild.getBoundingClientRect(); if(r.top <= line) n = +el.dataset.step; });
   if(n !== st.step) goStep(n);
