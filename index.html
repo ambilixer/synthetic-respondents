@@ -40,6 +40,8 @@ h2{font:700 clamp(22px,2.6vw,28px)/1.15 var(--f-display);letter-spacing:-.01em;m
 .intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .board{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;border:1.5px solid light-dark(#e9c55a,#6b5414);border-radius:14px;padding:22px}
 .board>svg{display:block;width:100%;max-width:120px;height:auto;aspect-ratio:120/150}
+.byline{font:500 14px/1.4 Inter,system-ui,sans-serif;color:var(--mute);margin:16px 0 0}
+.byline b{color:var(--ink);font-weight:600}
 .board-kick{grid-column:1/-1;margin:0 0 -6px;font:600 13px/1.3 Inter,system-ui,sans-serif;color:var(--mute)}
 .board h3{font:700 20px/1.15 var(--f-display);margin:0 0 8px}
 .board ul{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px}
@@ -193,6 +195,7 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 .tc-foot .tc-logo{height:40px}
 .tc-foot p{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}
 .tc-foot p+p{margin-top:4px}
+.tc-foot .tc-by{color:var(--ink);font-size:15px}
 @media(max-width:600px){.tc-nav .tc-home{display:none}.tc-foot-in{flex-direction:column;align-items:flex-start;gap:14px}}
 @media(max-width:400px){.tc-name{display:none}}
 </style>
@@ -207,6 +210,7 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
     
     <h1>Ask two AI survey panels the same question, and you can get <span class="hl-son">28%</span> or <span class="hl-gem">82%</span></h1>
     <p class="dek">Synthetic respondents are AI stand-ins for human respondents in market research. I ran a simple concept test: I showed 100 of them a hypothetical bag of kettle chips and asked if they would buy it. The answers looked realistic and consistent in a topline analysis. But when I changed details, even those ostensibly negligible, I found big changes in the results.</p>
+    <p class="byline">By <b>Andy Wiltshire</b> · December 2026</p>
   </div>
   <figure class="board" aria-label="The concept shown to every respondent" style="margin:0">
     <p class="board-kick">The concept every respondent saw</p>
@@ -351,6 +355,7 @@ main a:hover,section a:hover,.tc-foot p a:hover{color:var(--tc-mag-ul)}
 <footer class="tc-foot"><div class="tc-foot-in">
   <a href="https://thetestcell.substack.com" aria-label="The Test Cell on Substack"><img class="tc-logo" src="assets/tc-logo.png" alt="The Test Cell" width="257" height="185"></a>
   <div>
+    <p class="tc-by"><b>The Test Cell</b> by Andy Wiltshire</p>
     <p>Experiments, code and visuals built with AI assistance (Claude, made by Anthropic); design, analysis and opinions are mine.</p>
     <p>Code: <a href="https://github.com/ambilixer/synthetic-respondents/blob/main/LICENSE">MIT</a> · Text, charts and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/ambilixer/synthetic-respondents">Data and code on GitHub</a></p>
   </div>
